@@ -1,1 +1,1 @@
-Welcome to the isucon-tools wiki!
+[チェックリスト](./チェックリスト)
