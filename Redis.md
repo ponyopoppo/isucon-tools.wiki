@@ -1,5 +1,13 @@
+## install
+```
+sudo apt-get install redis
+```
+
+
+## commands
 https://redis.io/commands
 
+## node.js
 https://github.com/luin/ioredis
 ```
 const Redis = require('ioredis');
