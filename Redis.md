@@ -1,7 +1,8 @@
 ## install
 ```
-wget http://rpms.famillecollet.com/enterprise/remi-release-6.rpm # 6 depends on Cent OS version
-sudo rpm -Uvh remi-release-6.rpm
+CENT_OS_VERSION=$(cat /etc/redhat-release | sed -e 's/.*\s\([0-9]\)\..*/\1/')
+wget http://rpms.famillecollet.com/enterprise/remi-release-${CENT_OS_VERSION}.rpm # 6 depends on Cent OS version
+sudo rpm -Uvh remi-release-${CENT_OS_VERSION}.rpm
 sudo yum --enablerepo=remi,remi-test,epel install redis -y
 ```
 
