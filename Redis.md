@@ -1,6 +1,5 @@
 ## install
 ```
-sudo yum install epel-release
 wget http://rpms.famillecollet.com/enterprise/remi-release-6.rpm # 6 depends on Cent OS version
 sudo rpm -Uvh remi-release-6.rpm
 sudo yum --enablerepo=remi,remi-test,epel install redis
