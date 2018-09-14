@@ -1,8 +1,7 @@
 ## インストール
 ```
 curl -sL https://rpm.nodesource.com/setup_10.x | bash -
-sudo yum install -y gcc-c++ make
-sudo yum install -y nodejs
+sudo yum install -y gcc-c++ make nodejs npm
 
 sudo npm config set strict-ssl false
 sudo npm install --global yarn n
