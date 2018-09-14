@@ -20,3 +20,30 @@ redis.set('foo', 'bar')
 .then(() => redis.get('foo'))
 .then(ret => console.log(ret))
 ```
+
+## redis.conf
+```
+daemonize no
+supervised no
+port 6379
+unixsocket /tmp/redis.sock
+unixsocketperm 700
+tcp-backlog 511
+timeout 0
+tcp-keepalive 0
+loglevel warning
+
+pidfile /var/run/redis_6379.pid
+
+stop-writes-on-bgsave-error no
+rdbcompression no
+rdbchecksum no
+dbfilename dump.rdb
+dir /var/lib/redis
+
+activerehashing yes
+
+maxmemory 4g
+maxmemory-policy noeviction
+protected-mode no
+```
