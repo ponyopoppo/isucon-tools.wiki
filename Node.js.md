@@ -1,4 +1,13 @@
-## インストール
+## インストール Ubnutu 18
+```
+curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+curl -sL https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+sudo apt update
+sudo apt install nodejs yarn build-essential -y
+```
+
+## インストール CentOS
 ```
 curl -sL https://rpm.nodesource.com/setup_10.x | bash -
 sudo yum install -y gcc-c++ make nodejs npm
