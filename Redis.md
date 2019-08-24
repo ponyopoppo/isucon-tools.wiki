@@ -1,4 +1,9 @@
-## install
+## install Ubnutu 18
+```
+sudo apt install redis -y
+```
+
+## install CentOS
 ```
 CENT_OS_VERSION=$(cat /etc/redhat-release | sed -e 's/.*\s\([0-9]\)\..*/\1/')
 wget http://rpms.famillecollet.com/enterprise/remi-release-${CENT_OS_VERSION}.rpm # 6 depends on Cent OS version
