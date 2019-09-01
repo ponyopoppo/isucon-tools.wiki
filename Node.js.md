@@ -11,7 +11,7 @@ sudo npm i -g ts-node typescript
 
 ## インストール CentOS
 ```
-curl -sL https://rpm.nodesource.com/setup_12.x | bash -
+curl -sL https://rpm.nodesource.com/setup_12.x | sudo bash -
 sudo yum install -y gcc-c++ make nodejs npm
 
 sudo npm config set strict-ssl false
