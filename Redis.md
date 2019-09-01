@@ -44,6 +44,10 @@ stop-writes-on-bgsave-error no
 rdbcompression no
 rdbchecksum no
 dbfilename dump.rdb
+save 60 1
+save 30 100
+save 20 1000
+save 10 10000
 dir /var/lib/redis
 
 activerehashing yes
