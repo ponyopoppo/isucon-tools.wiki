@@ -50,6 +50,7 @@ save 20 1000
 save 10 10000
 dir /var/lib/redis
 
+appendonly yes
 activerehashing yes
 
 maxmemory 4g
