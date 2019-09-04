@@ -28,6 +28,8 @@ redis.set('foo', 'bar')
 
 ## redis.conf
 ```
+bind 0.0.0.0
+
 daemonize no
 supervised no
 port 6379
@@ -57,3 +59,6 @@ maxmemory 4g
 maxmemory-policy noeviction
 protected-mode no
 ```
+
+## GUI client
+medis: https://github.com/luin/medis
