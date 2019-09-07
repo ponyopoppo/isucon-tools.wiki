@@ -1,5 +1,7 @@
 ## install Ubnutu 18
 ```
+mkdir /etc/redis
+nano /etc/redis/redis.conf # paste default config
 sudo apt install redis -y
 ```
 
