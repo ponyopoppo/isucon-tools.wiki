@@ -1,3 +1,4 @@
+```
 # Create isucon group/user, and add sudo priviledge
 sudo groupadd isucon
 sudo useradd -g isucon isucon
@@ -75,5 +76,5 @@ sudo systemctl restart isubata.nodejs.service
 cd ~/isubata/bench/
 ./bin/bench -remotes=127.0.0.1 -output result.json
 
-# TODO: Run two more instances and one portal instance.  Then run bench for three servers.
 # TODO: Adjust bandwidth using tc command? https://webkaru.net/linux/compress-uncompress-command-list/
+```
