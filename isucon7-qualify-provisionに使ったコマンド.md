@@ -1,3 +1,4 @@
+AWS, ubuntu-16.04
 ```
 # Create isucon group/user, and add sudo priviledge
 sudo groupadd isucon
