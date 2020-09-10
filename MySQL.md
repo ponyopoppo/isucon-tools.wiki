@@ -15,3 +15,6 @@ mysql -uroot -p [db name] < isucondump
 
 slow query解析
 - `mysqldumpslow /var/log/mysql/mysql-slow.log`
+
+MySQL dumpがうまくいかなかったら
+- 文字コードが原因かも https://hit.hateblo.jp/entry/MYSQL/MYSQLDUMPS
