@@ -1,23 +1,12 @@
-## プロファイラをONにして起動する
+## package.jsonを変更する
 ```
-# JavaScript
-node --prof app.js
-
-# TypeScript
-node -r ts-node/register --prof app.ts
+"start:prof": "0x -- node -r ts-node/register app.ts",
 ```
 
-## `.log`ファイルを変換する
+## プロファイラモードで起動する
 ```
-node --prof-process isolate-0x10264e000-v8.log > processed.txt
+npm run start:prof
 ```
 
-## node profilingのvisualization ([flamebearer](https://github.com/mapbox/flamebearer))
-### install
-```
-npm install -g flamebearer
-```
-### run
-```
-node --prof-process --preprocess -j isolate*.log | flamebearer
-```
+## ローカルで`isucon-tools/node-profiling-viewer`を起動
+URLとログがあるパスを入力
