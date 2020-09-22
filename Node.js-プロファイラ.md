@@ -1,3 +1,8 @@
+## `0x`をインストール
+```
+npm i --save 0x
+```
+
 ## package.jsonを変更する
 ```
 "start:prof": "0x -- node -r ts-node/register app.ts",
