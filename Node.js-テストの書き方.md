@@ -134,17 +134,22 @@ overwrite(nodeFetch, 'fetch', (result, url) => {
 ### axiosの場合
 - `textOverwrites.ts`に以下を追記
 ```TypeScript
-import Axios from 'axios';
-for (const method of ['get', 'post'] as ('get' | 'post')[]) {
-    overwrite(Axios, method, (_, url) => {
-        timeline.push(['axios', method, url]);
-    });
+import Axios, { AxiosResponse } from 'axios';
+for (const method of ['get', 'post', 'delete', 'put']) {
+    overwrite(
+        Axios,
+        method as any,
+        (async (result: Promise<AxiosResponse<any>>, url: string) => {
+            timeline.push(['axios', url, (await result).data]);
+        }) as any
+    );
 }
 ```
 
 ### superagentの場合
 - `textOverwrites.ts`に以下を追記
 ```TypeScript
+// TODO: axiosみたいにする
 import agent from 'superagent';
 for (const method of ['get', 'post'] as ('get' | 'post')[]) {
     overwrite(agent, method, (_, url) => {
@@ -156,6 +161,7 @@ for (const method of ['get', 'post'] as ('get' | 'post')[]) {
 ### requestの場合
 - `textOverwrites.ts`に以下を追記
 ```TypeScript
+// TODO: axiosみたいにする
 import request from 'request';
 for (const method of ['get', 'post'] as ('get' | 'post')[]) {
     overwrite(request, method, (_, url) => {
