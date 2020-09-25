@@ -28,7 +28,7 @@ sudo apt-get update
 # https://www.percona.com/doc/percona-monitoring-and-management/deploy/client/apt.html#install-client-apt
 sudo apt-get install -y pmm-client
 
-# Register mysql client using pmm-admin
+# Register mysql client using pmm-admin (https://www.percona.com/doc/percona-monitoring-and-management/deploy/index.html#deploy-pmm-server-installing)
 sudo pmm-admin config --server ec2-18-179-51-115.ap-northeast-1.compute.amazonaws.com
 sudo pmm-admin add mysql --port 13306 --user root --password root --host 127.0.0.1
 sudo pmm-admin list
