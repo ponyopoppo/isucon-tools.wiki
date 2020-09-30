@@ -28,4 +28,9 @@ sudo usermod -aG docker ubuntu
 docker run hello-world
 
 sudo systemctl enable docker
+
+# Install docker compose
+sudo curl -L https://github.com/docker/compose/releases/download/1.16.1/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+curl -L https://raw.githubusercontent.com/docker/compose/$(docker-compose version --short)/contrib/completion/bash/docker-compose > t && sudo mv t /etc/bash_completion.d/docker-compose
 ```
