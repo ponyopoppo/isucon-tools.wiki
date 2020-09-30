@@ -26,4 +26,6 @@ sudo usermod -aG docker ubuntu
 [[[ logout and login.  Use `ssh -A` to use ssh-agent ]]]
 # Verify docker command can be run by ubuntu user.
 docker run hello-world
+
+sudo systemctl enable docker
 ```
