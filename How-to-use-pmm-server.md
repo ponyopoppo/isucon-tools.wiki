@@ -1,3 +1,7 @@
+## Sample
+https://pmmdemo.percona.com/graph/d/pmm-qan/pmm-query-analytics?var-environment=All&var-cluster=All&var-cluster=AWSCluster1&var-replication_set=All&var-database=All&var-schema=All&var-node_name=All&var-service_name=All&var-username=All&var-service_type=All&var-node_type=All&var-interval=$__auto_interval_interval&columns=%5B%22load%22,%22num_queries%22,%22query_time%22,%22blk_read_time%22,%22full_join%22,%22sort_scan%22,%22no_index_used%22%5D&group_by=queryid&filter_by=0777f5fb19c1c948f63a61c7df1778a2&order_by=-load&from=now-12h&to=now&totals=false&query_selected&details_tab=details
+ 
+
 ## Server side install
 ```
 # install docker first
