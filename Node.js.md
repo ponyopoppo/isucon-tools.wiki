@@ -46,6 +46,7 @@ yarn add redis connect-redis
 ```TypeScript
 import * as connectRedis from 'connect-redis';
 import * as redis from 'redis';
+import * as session from 'express-session';
 
 const redisClient = redis.createClient({
     host: 'redis',
