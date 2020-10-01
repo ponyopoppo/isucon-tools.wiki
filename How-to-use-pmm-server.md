@@ -1,3 +1,4 @@
+## Server side install
 ```
 # install docker first
 
@@ -16,7 +17,10 @@ docker run -d \
    --name pmm-server \
    --restart always \
    percona/pmm-server:latest
+```
 
+## Client side install
+```
 # pmm-admin
 # https://www.percona.com/doc/percona-repo-config/percona-release.html#deb-based-gnu-linux-distributions, 
 sudo apt-get update
