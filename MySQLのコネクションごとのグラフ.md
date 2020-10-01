@@ -1,5 +1,5 @@
 ## ログの出力
-以下のコードを追加
+`logs`ディレクトリを追加してから、以下のコードを追加
 ```TypeScript
 // これらがあるか確認。なかったら書き換える
 // import mysql from 'mysql2/promise';
