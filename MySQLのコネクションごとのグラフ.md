@@ -15,6 +15,9 @@ interface LogEntry {
     isTransaction?: boolean;
 }
 const LOG_FILE_PATH = `./logs/${process.pid}.mysql.log`;
+try {
+  fs.mkdirSync("./logs");
+} catch (e) {}
 
 function appendLog(obj: LogEntry) {
     fs.appendFileSync(LOG_FILE_PATH, JSON.stringify(obj) + '\n');
