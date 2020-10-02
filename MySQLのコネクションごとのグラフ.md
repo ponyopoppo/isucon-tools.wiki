@@ -14,7 +14,7 @@ interface LogEntry {
     isFailed?: boolean;
     isTransaction?: boolean;
 }
-const LOG_FILE_PATH = `./logs/${process.pid}.mysql.log`;
+const LOG_FILE_PATH = `./logs/${process.pid}_${new Date().getTime()}.mysql.log`;
 try {
   fs.mkdirSync("./logs");
 } catch (e) {}
