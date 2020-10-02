@@ -18,3 +18,19 @@ slow query解析
 
 MySQL dumpがうまくいかなかったら
 - 文字コードが原因かも https://hit.hateblo.jp/entry/MYSQL/MYSQLDUMPS
+
+MySQL8 Install
+```
+wget https://dev.mysql.com/get/mysql-apt-config_0.8.13-1_all.deb
+sudo dpkg -i mysql-apt-config_0.8.13-1_all.deb
+sudo apt-get update
+sudo apt-get install mysql-server -y
+```
+
+MySQL8 注意点
+- grantするときにはuserが先に存在しなければならない。
+```
+select user, host from mysql.user;
+create user 'root'@'%' identified by 'root';
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' with grant option;
+```
