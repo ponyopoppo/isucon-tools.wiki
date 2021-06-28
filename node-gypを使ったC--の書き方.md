@@ -23,11 +23,24 @@
   ],
 }
 ```
-2. `node-addon-api`をインストール
+2. `cpp/addon.cc`を作成する
+```C++
+#include <napi.h>
+
+using namespace std;
+using namespace Napi;
+
+Object Init(Env env, Object exports) {
+    return exports;
+}
+
+NODE_API_MODULE(addon, Init)
+```
+3. `node-addon-api`をインストール
 ```sh
 yarn add node-addon-api
 ```
-3. `.gitignore`に、`build/`を追加
+4. `.gitignore`に、`build/`を追加
 
 ## 使用例
 ```C++
