@@ -91,3 +91,28 @@ inline string ToString(const char16_t& c) {
     return ToString(u16string() + c);
 }
 ```
+### utf8の文字数カウント・添字変換
+```C++
+    int len = 0;
+    int char_size = 0;
+    vector<int> u8index(text.size() + 1);
+    int pos;
+    for (pos = 0; pos < text.size(); pos += char_size) {
+        unsigned int lead = (unsigned char)text[pos];
+        if (lead < 0x80) {
+            char_size = 1;
+        }
+        else if (lead < 0xE0) {
+            char_size = 2;
+        }
+        else if (lead < 0xF0) {
+            char_size = 3;
+        }
+        else {
+            char_size = 2;
+        }
+        u8index[pos] = len;
+        len += 1;
+    }
+    u8index[pos] = len;
+```
