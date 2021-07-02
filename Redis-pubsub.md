@@ -1,6 +1,6 @@
 pub/subを利用して他のプロセス・インスタンスに情報を伝え、相手が何らかの処理をしたことを保証するためのコード
 ```TypeScript
-import * as Redis from 'ioredis';
+import Redis from 'ioredis';
 
 const redis = new Redis();
 const pub = new Redis();
@@ -31,15 +31,17 @@ export async function onReceive(
 export async function sendMessageAndWaitSuccess(channel: string, data: any) {
     const id = Math.random().toString();
     await redis.subscribe(`success:${id}`);
-    let num = await pub.publish(channel, JSON.stringify({ id, data }));
-    return new Promise((resolve) => {
+    let num = -1;
+    const ret = new Promise<void>((resolve) => {
         onSuccessHandler[id] = () => {
-            if (--num === 0) {
+            if (--num <= 0) {
                 redis.unsubscribe(`success:${id}`);
                 resolve();
             }
         };
     });
+    num = await pub.publish(channel, JSON.stringify({ id, data }));
+    return ret;
 }
 ```
 
