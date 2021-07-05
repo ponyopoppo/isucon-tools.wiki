@@ -25,20 +25,40 @@ import {
     getResultForAnnotation,
     getResultTable,
 } from 'async-profiler';
-import * as fs from 'fs';
-enableProfiler('/');
+import * as express from 'express';
+enableProfiler(__dirname);
 
 const sleep = async (ms: number) =>
     new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 async function main() {
     await sleep(100);
+    await sleep(300);
 }
 
-main().then(async () => {
+const app = express();
+
+app.get('/heavy', async (_req, res) => {
     await main();
-    console.log(getResultTable());
-    fs.writeFileSync('annotations', getResultForAnnotation());
+    res.send({ ok: true });
+});
+
+app.get('/profiletable', (_req, res) => {
+    res.send(getResultTable({ newRootDir: '.' }));
+});
+
+app.get('/annotations', (_req, res) => {
+    res.send(getResultForAnnotation({ newRootDir: '.' }));
+});
+
+const PORT = 3011;
+app.listen(PORT, () => {
+    console.log(`Run following commands:
+
+    curl localhost:${PORT}/heavy
+    curl localhost:${PORT}/profiletable
+    curl localhost:${PORT}/annotations > annotations
+    `);
 });
 ```
 ### 出力
