@@ -97,3 +97,12 @@ code --install-extension vscode-custom-annotator-0.0.1.vsix
 `Ctrl-CMD-P` -> `custom-annotator: Load file`で、生成された`annotations`ファイルを指定する。
 
 ![preview](https://user-images.githubusercontent.com/6757673/124502999-94561300-ddff-11eb-97d1-fab59e79d399.png)
+
+## ソースマップがうまく機能していない場合
+```shell
+yarn add source-map-support
+```
+```TypeScript
+import 'source-map-support/register';
+// index.tsの最初
+```
