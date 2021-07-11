@@ -1,25 +1,26 @@
-パーミッションをすべて開放
+## パーミッションをすべて開放
 ```
 GRANT ALL PRIVILEGES ON *.* TO 'root'@* IDENTIFIED BY 'root';
 ```
-Dump
+
+## Dump
 ```
 mysqldump -u [user name] -p -h [host name] [db name] > isucondump
 mysql -uroot -p [db name] < isucondump
 ```
 
-/etc/my.cnfが読み込まれない場合
+## /etc/my.cnfが読み込まれない場合
 - /etc/my.cnfの所有者がmysqlかどうか確認
 - `echo 'show variables;' | mysql -uroot`で、設定した値が読み込まれているか確認
 - symbolic linkを貼っていると、systemctlから起動した場合に読み込まれないかも。(`mysqld`から実行すると何故かうまく読み込まれた)
 
-slow query解析
+## slow query解析
 - `mysqldumpslow /var/log/mysql/mysql-slow.log`
 
-MySQL dumpがうまくいかなかったら
+## MySQL dumpがうまくいかなかったら
 - 文字コードが原因かも https://hit.hateblo.jp/entry/MYSQL/MYSQLDUMPS
 
-MySQL8 Install
+## MySQL8 Install
 ```
 wget https://dev.mysql.com/get/mysql-apt-config_0.8.13-1_all.deb
 sudo dpkg -i mysql-apt-config_0.8.13-1_all.deb
@@ -27,10 +28,14 @@ sudo apt-get update
 sudo apt-get install mysql-server -y
 ```
 
-MySQL8 注意点
+## MySQL8 注意点
 - grantするときにはuserが先に存在しなければならない。
 ```
 select user, host from mysql.user;
 create user 'root'@'%' identified by 'root';
 GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' with grant option;
+```
+## コネクションの上限を変える
+```
+set global max_connections = 3000;
 ```
