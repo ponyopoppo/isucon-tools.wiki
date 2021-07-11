@@ -13,5 +13,10 @@ npm i --save 0x
 npm run start:prof
 ```
 
+## または、`/etc/systemd/system/XXXXX.nodejs.service`を変更する
+```
+ExecStart = /home/isucon/XXXXX/webapp/nodejs/node_modules/.bin/0x -- node -r ts-node/register/transpile-only index.ts
+```
+
 ## ローカルで`isucon-tools/node-profiling-viewer`を起動
 URLとログがあるパスを入力
