@@ -1,8 +1,9 @@
 ## ログの出力
 `logs`ディレクトリを追加してから、以下のコードを追加
+
 ```TypeScript
 // これらがあるか確認。なかったら書き換える
-// import mysql from 'mysql2/promise';
+// import mysql from 'mysql2/promise'; // yarn add mysql2
 // const pool = mysql.createPool(config);
 
 interface LogEntry {
