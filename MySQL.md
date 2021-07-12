@@ -39,3 +39,4 @@ GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' with grant option;
 ```
 set global max_connections = 3000;
 ```
+再起動すると設定がもとに戻るので注意！
