@@ -40,3 +40,16 @@ GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' with grant option;
 set global max_connections = 3000;
 ```
 再起動すると設定がもとに戻るので注意！
+
+## 分離レベルの変更
+
+| 分離レベル | ダーティリード | ファジーリード | ファントムリード |
+| :---- | :----: | :----: | :----: |
+| READ UNCOMMITTED | ○ | ○ | ○ |
+| READ COMMITTED | × | ○ | ○ |
+| REPEATABLE READ (デフォルト) | × | × | ○ |
+| SERIALIZABLE | × | × | × |
+```
+set GLOBAL transaction isolation level READ UNCOMMITTED;
+SELECT @@global.transaction_ISOLATION; ## 確認する
+```
