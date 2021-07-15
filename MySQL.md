@@ -12,6 +12,7 @@ mysql -uroot -p [db name] < isucondump
 ## /etc/my.cnfが読み込まれない場合
 - /etc/my.cnfの所有者がmysqlかどうか確認
 - `echo 'show variables;' | mysql -uroot`で、設定した値が読み込まれているか確認
+- my.cnfの優先順位をもとにどのmy.cnfが呼ばれているかを確認する [参考](https://blogenist.jp/2020/03/21/10345/)
 - symbolic linkを貼っていると、systemctlから起動した場合に読み込まれないかも。(`mysqld`から実行すると何故かうまく読み込まれた)
 
 ## slow query解析
