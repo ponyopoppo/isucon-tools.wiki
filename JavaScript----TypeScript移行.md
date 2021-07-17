@@ -14,3 +14,9 @@
 }
 
 ```
+
+```Shell
+node -r ts-node/register/transpile-only src/index.ts
+# または
+ts-node -T src/index.ts
+```
