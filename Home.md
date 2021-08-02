@@ -1,1 +1,1 @@
-下を見ろ
+https://www.notion.so/FCCPC-ISUCON-adee058c4fc041db847047a5849557f9 を見ろ
